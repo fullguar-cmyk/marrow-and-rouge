@@ -160,7 +160,7 @@ const setScene=()=>{const s=songs[n];$('scene').innerHTML=svg(s.art);$('scene').
 function load(i,go,first){
   n=(i+songs.length)%songs.length; const s=songs[n];
   if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}
-  a.src='audio/'+s.file+'.mp3'; $('now').textContent=s.title; $('dur').textContent=fmt(s.d); $('msg').textContent='';
+  a.src=s.file+'.mp3'; $('now').textContent=s.title; $('dur').textContent=fmt(s.d); $('msg').textContent='';
   bar.innerHTML=[...s.w].map((c,k)=>{const h=2+parseInt(c,36)/35*38;return`<rect x="${k+.18}" y="${(40-h)/2}" width=".64" height="${h}"/>`}).join('');
   clearTimeout(timer);
   if(first)setScene(); else{$('stage').classList.add('shut');timer=setTimeout(()=>{setScene();$('stage').classList.remove('shut')},620);try{history.replaceState(null,'','#'+s.file)}catch{}}
@@ -175,7 +175,7 @@ async function seekTo(t){
   const r=a.seekable, ok=!a.readyState||(r.length&&r.end(r.length-1)>=t-1);
   if(ok||blobUrl){a.currentTime=t;return}
   const id=n, on=!a.paused; $('msg').textContent='Loading the rest of the song…';
-  try{const b=await(await fetch('audio/'+songs[id].file+'.mp3',{cache:'no-store'})).blob(); if(id!==n)return;
+  try{const b=await(await fetch(songs[id].file+'.mp3',{cache:'no-store'})).blob(); if(id!==n)return;
     blobUrl=URL.createObjectURL(b); a.src=blobUrl; a.currentTime=t; $('msg').textContent=''; if(on)start();
   }catch{$('msg').textContent='Couldn’t jump ahead. The song will keep playing from here.'}
 }
