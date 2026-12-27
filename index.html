@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marrow &amp; Rouge</title>
+<meta name="claude:search" content="A music website for the artist Marrow &amp; Rouge and the album Devoted: six dark, theatrical love songs and a full player: play, skip, shuffle, seek on a waveform, and autoplay to the next song. Each song has its own illustrated scene on a red velvet theatre stage, and the curtain closes and opens when the song changes. Also: music player, album page, band site, gothic cabaret, murder ballads.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;600&family=Grenze:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--velvet:#7d0f22;--deep:#4a0714;--pit:#2a030b;--powder:#f6eaec;--rose:#e0a9b1;--blue:#9cc7ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--powder);font:500 18px/1.5 Grenze,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Grenze Gotisch",Grenze,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.in{width:min(1160px,100% - 32px);margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#stage{position:relative;height:clamp(320px,50vh,540px);overflow:hidden;background:radial-gradient(ellipse 48% 75% at 50% 48%,#a8283c,#5b0a1a 62%,#2a030b)}
+#stage::after{content:"";position:absolute;inset:auto 0 0;height:17%;background:linear-gradient(#5a2a20,#321009);z-index:0}
+#scene{position:absolute;z-index:1;left:50%;top:15%;height:80%;aspect-ratio:1;transform:translateX(-50%)}
+#scene svg{width:100%;height:100%;display:block}
+.cur{position:absolute;z-index:2;top:0;bottom:0;width:50.5%;transform:scaleX(.34);transition:transform .55s cubic-bezier(.6,0,.3,1);background:linear-gradient(#0000 70%,#2a030b88),repeating-linear-gradient(90deg,#4c0512 0,#8f1329 2.6%,#c02a42 4.2%,#8f1329 6%,#4c0512 8.4%)}
+.cur.l{left:0;transform-origin:left}.cur.r{right:0;transform-origin:right}
+.shut .cur{transform:scaleX(1)}
+#val{position:absolute;z-index:3;top:0;left:0;width:100%;height:76px}
+@media(max-width:600px){.cur{transform:scaleX(.2)}#stage{height:370px}}
+</style>
+<style>
+#top{background:var(--pit);padding:12px 0 14px}
+#top .in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 20px}
+#top h1{font-size:clamp(34px,5vw,50px)}#top p{color:var(--rose);font-size:20px}
+</style>
+<div id="top"><div class="in"><h1>Marrow &amp; Rouge</h1><p>Songs for the dangerously devoted</p></div></div>
+<header id="stage">
+  <div id="scene" role="img"></div>
+  <div class="cur l"></div><div class="cur r"></div>
+  <svg id="val" aria-hidden="true"><defs>
+    <linearGradient id="vg" x2="0" y2="1"><stop stop-color="#5a0717"/><stop offset="1" stop-color="#b3223a"/></linearGradient>
+    <pattern id="vp" width="150" height="76" patternUnits="userSpaceOnUse"><path d="M0 0H150V34Q75 104 0 34Z" fill="url(#vg)"/><path d="M0 34Q75 104 150 34M20 0Q50 45 75 66M130 0Q100 45 75 66" fill="none" stroke="#3c0410" stroke-width="2"/><path d="M0 34Q75 104 150 34" fill="none" stroke="#f0cdd2" stroke-width="3"/></pattern></defs>
+    <rect width="100%" height="76" fill="url(#vp)"/></svg>
+</header>
+
+<style>
+#bar{position:sticky;top:0;bottom:0;z-index:5;background:var(--pit);padding:14px 0 16px}
+#bar .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 22px;align-items:center}
+.keys{display:flex;align-items:center;gap:4px}
+.keys button,.opt button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.keys svg,.opt svg{width:24px;height:24px;fill:currentColor}
+.keys #play{width:64px;height:64px;background:var(--powder);color:var(--deep)}
+.keys #play svg{width:32px;height:32px}
+.keys button:hover,.opt button:hover{color:var(--blue)}.keys #play:hover{background:var(--blue);color:var(--pit)}
+.opt{display:flex;align-items:center;gap:4px}
+.opt button{color:var(--rose)}.opt [aria-pressed=true]{color:var(--pit);background:var(--blue)}
+#vol{width:90px;accent-color:var(--blue);height:44px}
+#now{font-size:clamp(28px,4vw,40px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+#seekrow{display:flex;gap:12px;align-items:center;font-variant-numeric:tabular-nums;font-size:16px}
+#wave{position:relative;flex:1;height:40px}
+#wave svg{position:absolute;inset:0;width:100%;height:100%}
+#seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#wave:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+#msg{color:var(--blue);grid-column:1/-1}#msg:empty{display:none}
+@media(max-width:720px){#bar .in{grid-template-columns:minmax(0,1fr) auto}#mid{grid-column:1/-1;grid-row:1}#vol{display:none}#wave{height:32px}.keys #play{width:52px;height:52px}#bar{padding:10px 0}}
+</style>
+<section id="bar" aria-label="Player"><div class="in">
+  <div class="keys">
+    <button id="prev" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path id="pi" d="M7 4v16l13-8z"/></svg></button>
+    <button id="next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button>
+  </div>
+  <div id="mid"><h2 id="now">Wine and Roses</h2>
+    <div id="seekrow"><span id="cur">0:00</span><div id="wave"><svg preserveAspectRatio="none" viewBox="0 0 120 40" aria-hidden="true"></svg><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in song"></div><span id="dur"></span></div></div>
+  <div class="opt">
+    <button id="shuf" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M16 4l5 4-5 4V9.200h-1.500L7.600 18H3v-2.400h3.400L13.300 6.800H16zM3 6h4.600l2.700 3.400-1.600 2L6.400 8.400H3zM16 12l5 4-5 4v-2.800h-2.600l-2.600-3.200 1.500-2 2.200 2.800H16z"/></svg></button>
+    <button id="rep" aria-label="Repeat this song" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M17 2l5 4-5 4V7.200H6.400V11H4V4.800h13zM7 22l-5-4 5-4v2.800h10.600V13H20v6.200H7z"/></svg></button>
+    <input id="vol" type="range" min="0" max="1" step=".02" value="1" aria-label="Volume">
+  </div>
+  <p id="msg" role="status"></p>
+</div></section>
+
+<style>
+main{padding:clamp(32px,5vw,64px) 0}
+main h2{font-size:clamp(36px,5vw,52px)}
+#intro{max-width:56ch;margin-top:8px;font-size:20px}#sub{color:var(--rose);margin:6px 0 28px}
+#list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+#list button{width:100%;text-align:left;display:grid;grid-template-columns:clamp(104px,13vw,150px) minmax(0,1fr);gap:18px;align-items:center;padding:0}
+.art{aspect-ratio:1;background:radial-gradient(circle at 50% 45%,#b52d43,#6d0d1f 75%);overflow:hidden}
+.art svg{width:100%;height:100%;display:block}
+#list h3{font-size:clamp(25px,2.6vw,31px)}
+#list p{line-height:1.35;color:#edd0d5;margin-top:4px}
+#list small{font-size:16px;color:var(--rose);display:block;margin-top:4px}
+#list button:hover h3{color:var(--blue)}
+#list [aria-current=true] .art{outline:4px solid var(--blue)}
+#list [aria-current=true] small{color:var(--blue)}
+@media(max-width:860px){#list{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--pit);color:var(--rose);padding:24px 0 32px;font-size:16px}
+</style>
+<main class="in"><h2>Devoted</h2><p id="intro">Six love songs that go too far. A husband walks into hell, a sick man takes the wrong cure, and the carnival plays on.</p><p id="sub"></p><ol id="list"></ol></main>
+<footer><div class="in">Marrow &amp; Rouge. Music made with Suno.</div></footer>
+<audio id="a" preload="metadata"></audio>
+
+<script>
+{
+const $=i=>document.getElementById(i), P='#f6eaec', R='#d3203f', D='#8f1027', K='#22040b', B='#9cc7ee';
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const rose=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="30" fill="${D}"/>${rep(5,i=>`<ellipse rx="19" ry="15" cx="17" transform="rotate(${i*72-20})" fill="${i%2?R:'#b91936'}"/>`)}<circle r="15" fill="${D}"/><path d="M-11 2a11 11 0 1 1 20 5M-5 3a5 5 0 1 1 9 2" fill="none" stroke="#f06a80" stroke-width="3" stroke-linecap="round"/></g>`;
+const leaf=(x,y,a)=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 0Q18-18 44 0Q18 18 0 0" fill="#2f5a3d"/>`;
+const sword=(x,y,a,s)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M-9-120L0 130 9-120Z" fill="${K}"/><path d="M0-120V130L9-120Z" fill="#5b3040"/><path d="M-42-132Q0-112 42-132L38-118Q0-100-38-118Z" fill="${P}"/><rect x="-5" y="-176" width="10" height="50" fill="${D}"/><circle cy="-182" r="10" fill="${P}"/></g>`;
+// One scene per song, drawn in a 400 by 400 frame
+const art={
+roses:`<ellipse cx="200" cy="372" rx="120" ry="12" fill="${K}" opacity=".5"/>${sword(262,205,24,1.05)}
+ <path d="M112 90H232Q240 205 180 222V340Q182 356 222 364H122Q162 356 164 340V222Q104 205 112 90Z" fill="${P}"/><path d="M121 128H224Q225 196 172 206Q120 196 121 128Z" fill="${D}"/><ellipse cx="172" cy="128" rx="52" ry="9" fill="${R}"/><path d="M212 98Q218 180 184 208 224 196 224 98Z" fill="#fff" opacity=".45"/>
+ ${leaf(120,350,200)}${leaf(262,352,-10)}${rose(122,342,1.05)}${rose(236,346,1.15)}${rose(182,358,.8)}`,
+star:`<g transform="translate(200 165)">${rep(8,i=>`<g transform="rotate(${i*45})"><path d="M0-${i%2?110:150}L15-20 0 0-15-20Z" fill="${P}"/><path d="M0-${i%2?110:150}L15-20 0 0Z" fill="${B}"/></g>`)}</g>
+ ${sword(200,222,0,1.08)}<path d="M40 372Q90 330 150 352T262 346T360 372Z" fill="${P}"/><path d="M40 372Q120 350 200 364T360 372Z" fill="#d9b9c0"/>`,
+wings:`<ellipse cx="200" cy="66" rx="50" ry="13" fill="none" stroke="${P}" stroke-width="7"/>
+ ${[1,-1].map(m=>`<g transform="translate(200 0) scale(${m} 1)">${rep(9,i=>`<path transform="translate(${22+i*3} ${150+i*4}) rotate(${-58+i*16})" d="M0-12Q${96-i*2}-34 ${172-i*9} 4Q${88} 22 0 12Z" fill="${i%2?'#3a0a18':K}" stroke="#7a2a3c" stroke-width="2"/>`)}${rep(6,i=>`<path transform="translate(14 ${142+i*8}) rotate(${-52+i*20})" d="M0-10Q50-22 92 2 48 16 0 10Z" fill="#5b1a2b" stroke="#a04a5c" stroke-width="2"/>`)}</g>`).join('')}
+ <path d="M200 112Q226 150 214 250L200 330 186 250Q174 150 200 112Z" fill="${P}"/><path d="M200 112Q226 150 214 250L200 330Z" fill="#d9b9c0"/>`,
+tent:`<ellipse cx="200" cy="372" rx="160" ry="12" fill="${K}" opacity=".5"/><path d="M200 84V44" stroke="${P}" stroke-width="5"/><path d="M200 44L244 56 200 70Z" fill="${B}"/>
+ ${rep(8,i=>`<path d="M200 80L${48+i*38} 212H${86+i*38}Z" fill="${i%2?P:R}"/><path d="M${48+i*38} 212h38L${98+i*29} 370H${84+i*29-15}Z" fill="${i%2?'#e3c3c9':D}"/><path d="M${48+i*38} 210h38a19 19 0 0 1-38 0Z" fill="${i%2?R:P}"/>`)}
+ <path d="M200 236Q168 300 162 370H238Q232 300 200 236Z" fill="${K}"/>
+ ${[[62,96,B],[338,82,P],[312,136,B]].map(([x,y,c])=>`<path d="M${x} ${y+30}Q${x+10} ${y+70} ${x-4} ${y+100}" fill="none" stroke="${P}" stroke-width="2"/><ellipse cx="${x}" cy="${y}" rx="23" ry="29" fill="${c}"/><ellipse cx="${x-8}" cy="${y-11}" rx="5" ry="8" fill="#fff" opacity=".7"/>`).join('')}`,
+lamp:`<path d="M200 0V130" stroke="${P}" stroke-width="6"/><circle cx="200" cy="120" r="15" fill="${P}"/>
+ ${[150,100,50].map((w,j)=>`<path d="M${200-w} ${196-j*2}Q${200-w*.8} ${262-j*18} 200 ${250-j*22}T${200+w} ${196-j*2}" fill="none" stroke="${P}" stroke-width="6"/>`).join('')}
+ <path d="M190 130h20l10 90-20 50-20-50Z" fill="${P}"/><path d="M200 130h10l10 90-20 50Z" fill="#d9b9c0"/>
+ ${[50,100,150,250,300,350].map(x=>`<circle cx="${x}" cy="146" r="30" fill="#ffd9c9" opacity=".22"/><path d="M${x} 124q12 16 0 28-12-12 0-28" fill="#ffe9d6"/><rect x="${x-6}" y="152" width="12" height="36" fill="${P}"/><path d="M${x-14} 188h28l-6 12h-16Z" fill="${B}"/><path d="M${x} 206l7 14-7 20-7-20Z" fill="${B}"/>`).join('')}
+ <path d="M200 276l11 20-11 32-11-32Z" fill="${B}"/><path d="M200 276l11 20-11 32Z" fill="${P}"/>`,
+demon:`<ellipse cx="200" cy="374" rx="110" ry="11" fill="${K}" opacity=".5"/><path d="M226 330Q300 372 330 300T352 214" fill="none" stroke="${K}" stroke-width="11" stroke-linecap="round"/><path d="M356 172L380 224 352 214 326 226Z" fill="${K}"/>
+ <path d="M112 128Q66 92 84 30Q104 78 166 100ZM288 128Q334 92 316 30Q296 78 234 100Z" fill="${P}"/><path d="M288 128Q334 92 316 30Q318 84 262 112Z" fill="#d9b9c0"/>
+ <path d="M200 362C120 296 62 238 72 168C82 98 168 88 200 148C232 88 318 98 328 168C338 238 280 296 200 362Z" fill="${R}"/><path d="M200 362C280 296 338 238 328 168C324 138 306 120 284 113C312 200 262 290 200 362Z" fill="${D}"/><path d="M98 186Q94 142 130 130" fill="none" stroke="#ff9aaa" stroke-width="11" stroke-linecap="round"/>`};
+
+// Edit titles and notes here. file: audio name, d: seconds, w: loudness shape
+const songs=[
+{file:'wine-and-roses',title:'Wine and Roses',art:'roses',alt:'A wine goblet, roses and a black sword',note:'A husband walks through hell to bring his wife home. A duet.',d:454,w:'7577fddcb9ba9hiicefcdfllkikihhqpopoiddflljkfglhhllolnnroolmnjigfhilrptqmklqtssqjikfkpnnmprsnmjggfknkktyzwwhcchoqnsooorj7'},
+{file:'little-white-hands',title:'Little White Hands',art:'star',alt:'An eight-pointed star above a black sword',note:'A sick man gets his strength back, and finds out what it cost.',d:420,w:'5a579b99bca7gdifhhcbiegfjihiiijfojnkkjgdgfhfihiijlkjd999ablpkklmmldkgiklkonqoqppc8eddklrsutolihiknqrstslbcfluvzlnqwtxrai'},
+{file:'my-dark-angel',title:'My Dark Angel',art:'wings',alt:'Black wings under a pale halo',note:'A lullaby from someone devoted to the wrong idol.',d:384,w:'6a67ddcjcgagbfjgeggfhkjimijjdfooojqnnlikfnlmmnkikmnmmjlkmknvrqopqonlqszrusrmh9bfddeamjijrpnptooqxvrdkdfesqstmvmoqpfa9pl2'},
+{file:'painted-smile',title:'Painted Smile',art:'tent',alt:'A red and white circus tent with balloons',note:'Carnival music about a killer behind a clown’s makeup. Refers to real murders.',explicit:1,d:434,w:'7686bcbdbbdgchcbefeefhkiheekggfifgeggijmjlimhkimlillohnjpjnjniolomonppqsrnkomqc9edghpkmqoqpsrtptsttzqrtvsjqnsltuoisurjqm'},
+{file:'sweet-love',title:'Sweet Love, Come Dance With Me',art:'lamp',alt:'A lit chandelier',note:'One more dance while the candles last.',d:415,w:'46985gggghhdhhggighhhiijihkkffhkolllmmnmmonpnnnnqpijhkkllmonndcddifklgihirtomnonsttutwstvvwwrsrtxuegimufgmrzxusvyyvkjmmx'},
+{file:'my-demon-my-darling',title:'My Demon, My Darling',art:'demon',alt:'A red heart with horns and a pointed tail',note:'A love song to the devil you know.',d:438,w:'65688979a474fababa998bbdbacbbkfgeikhijojggjjdaefgfhhhhiiba8ecddfjjhjqnmlnqd9cacbbddffghhgfkiqopqstsqrvssruztqknoolusmitj'}];
+
+const a=$('a'), bar=$('wave').firstElementChild, fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const svg=k=>`<svg viewBox="0 0 400 400" aria-hidden="true">${art[k]}</svg>`;
+let n=0, dragging=false, timer, blobUrl;
+const total=()=>isFinite(a.duration)&&a.duration||songs[n].d;
+
+$('sub').textContent=songs.length+' songs, '+Math.round(songs.reduce((t,s)=>t+s.d,0)/60)+' minutes';
+$('list').innerHTML=songs.map((s,i)=>`<li><button data-i="${i}"><span class="art">${svg(s.art)}</span><span><h3>${s.title}</h3>${s.note?`<p>${s.note}</p>`:''}<small></small></span></button></li>`).join('');
+const rows=[...$('list').querySelectorAll('button')];
+
+const paint=()=>{const t=dragging?$('seek').value/1000*total():a.currentTime, f=t/total();
+  $('cur').textContent=fmt(t); if(!dragging)$('seek').value=f*1000;
+  $('seek').setAttribute('aria-valuetext',fmt(t)+' of '+fmt(total()));
+  [...bar.children].forEach((r,i)=>r.setAttribute('fill',i/120<f?B:'#8d4352'))};
+const state=()=>{const on=!a.paused; $('pi').setAttribute('d',on?'M6 4h4.500v16H6zM13.500 4H18v16h-4.500z':'M7 4v16l13-8z'); $('play').setAttribute('aria-label',on?'Pause':'Play');
+  rows.forEach((r,i)=>{r.setAttribute('aria-current',i===n);r.querySelector('small').textContent=fmt(songs[i].d)+(songs[i].explicit?', explicit':'')+(i===n?(on?', playing':', on stage'):'')})};
+const start=()=>a.play().catch(e=>{if(e.name!=='AbortError')$('msg').textContent='Press play to start the song.'});
+const setScene=()=>{const s=songs[n];$('scene').innerHTML=svg(s.art);$('scene').setAttribute('aria-label',s.alt)};
+
+function load(i,go,first){
+  n=(i+songs.length)%songs.length; const s=songs[n];
+  if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}
+  a.src='audio/'+s.file+'.mp3'; $('now').textContent=s.title; $('dur').textContent=fmt(s.d); $('msg').textContent='';
+  bar.innerHTML=[...s.w].map((c,k)=>{const h=2+parseInt(c,36)/35*38;return`<rect x="${k+.18}" y="${(40-h)/2}" width=".64" height="${h}"/>`}).join('');
+  clearTimeout(timer);
+  if(first)setScene(); else{$('stage').classList.add('shut');timer=setTimeout(()=>{setScene();$('stage').classList.remove('shut')},620);try{history.replaceState(null,'','#'+s.file)}catch{}}
+  if('mediaSession'in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:'Marrow & Rouge',album:'Devoted'});
+  paint();state(); if(go)start();
+}
+const step=(d,go)=>{ if($('shuf').getAttribute('aria-pressed')==='true'){let r;do r=Math.floor(Math.random()*songs.length);while(r===n);load(r,go)} else load(n+d,go)};
+const back=()=>a.currentTime>4?(a.currentTime=0):step(-1,!a.paused);
+const toggle=()=>a.paused?start():a.pause();
+// If the host can't jump within a file, fetch the whole song once and seek in that
+async function seekTo(t){
+  const r=a.seekable, ok=!a.readyState||(r.length&&r.end(r.length-1)>=t-1);
+  if(ok||blobUrl){a.currentTime=t;return}
+  const id=n, on=!a.paused; $('msg').textContent='Loading the rest of the song…';
+  try{const b=await(await fetch('audio/'+songs[id].file+'.mp3',{cache:'no-store'})).blob(); if(id!==n)return;
+    blobUrl=URL.createObjectURL(b); a.src=blobUrl; a.currentTime=t; $('msg').textContent=''; if(on)start();
+  }catch{$('msg').textContent='Couldn’t jump ahead. The song will keep playing from here.'}
+}
+rows.forEach((r,i)=>r.onclick=()=>i===n?toggle():load(i,true));
+$('play').onclick=toggle; $('next').onclick=()=>step(1,!a.paused); $('prev').onclick=back;
+for(const b of[$('shuf'),$('rep')])b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+$('rep').addEventListener('click',()=>a.loop=$('rep').getAttribute('aria-pressed')==='true');
+$('vol').oninput=e=>a.volume=+e.target.value;
+$('seek').oninput=()=>{dragging=true;paint()}; $('seek').onchange=()=>{dragging=false;seekTo($('seek').value/1000*total())};
+a.ontimeupdate=()=>{if(!dragging)paint()}; a.onplay=()=>{$('msg').textContent='';state()}; a.onpause=state;
+a.onended=()=>step(1,true); a.onerror=()=>$('msg').textContent='This song didn’t load. Check your connection, then choose it again.';
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,input,a')){e.preventDefault();toggle()}});
+addEventListener('hashchange',()=>{const i=songs.findIndex(s=>'#'+s.file===location.hash);if(i>=0&&i!==n)load(i,!a.paused)});
+if('mediaSession'in navigator)for(const[k,f]of[['play',start],['pause',()=>a.pause()],['nexttrack',()=>step(1,true)],['previoustrack',back]])try{navigator.mediaSession.setActionHandler(k,f)}catch{}
+load(Math.max(0,songs.findIndex(s=>'#'+s.file===location.hash)),false,true);
+}
+</script>
+</body></html>
