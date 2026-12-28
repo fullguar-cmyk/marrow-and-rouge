@@ -90,7 +90,7 @@ main h2{font-size:clamp(36px,5vw,52px)}
 #list h3{font-size:clamp(25px,2.6vw,31px)}
 #list p{line-height:1.35;color:#edd0d5;margin-top:4px}
 #list small{font-size:16px;color:var(--rose);display:block;margin-top:4px}
-#list button:hover h3{color:var(--blue)}
+#list button:hover h3{color:var(--blue)} #list .sh{display:block;width:auto;min-height:44px;margin-left:calc(clamp(104px,13vw,150px) + 18px);color:var(--rose);text-decoration:underline;text-underline-offset:4px} #list .sh:hover{color:var(--blue)}
 #list [aria-current=true] .art{outline:4px solid var(--blue)}
 #list [aria-current=true] small{color:var(--blue)}
 @media(max-width:860px){#list{grid-template-columns:minmax(0,1fr)}}
@@ -146,7 +146,7 @@ const total=()=>isFinite(a.duration)&&a.duration||songs[n].d;
 
 $('sub').textContent=songs.length+' songs, '+Math.round(songs.reduce((t,s)=>t+s.d,0)/60)+' minutes';
 $('list').innerHTML=songs.map((s,i)=>`<li><button data-i="${i}"><span class="art">${svg(s.art)}</span><span><h3>${s.title}</h3>${s.note?`<p>${s.note}</p>`:''}<small></small></span></button></li>`).join('');
-const rows=[...$('list').querySelectorAll('button')];
+const rows=[...$('list').querySelectorAll('button')]; rows.forEach((r,i)=>{const s=songs[i],b=document.createElement('button'),url=location.origin+location.pathname+'#'+s.file,say=x=>{b.textContent=x;b.setAttribute('aria-label',x+': '+s.title)};b.className='sh';say('Share');b.onclick=async()=>{if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({title:s.title,text:s.title,url})}catch(e){if(e.name==='AbortError')return} try{await navigator.clipboard.writeText(url);say('Link copied');setTimeout(()=>say('Share'),2000)}catch{prompt('Copy this link',url)}};r.after(b)});
 
 const paint=()=>{const t=dragging?$('seek').value/1000*total():a.currentTime, f=t/total();
   $('cur').textContent=fmt(t); if(!dragging)$('seek').value=f*1000;
